@@ -1,0 +1,8 @@
+# 改行コードを LF に正規化
+* text=auto eol=lf
+
+# バイナリは正規化対象外
+*.png binary
+*.jpg binary
+*.zip binary
+*.pdf binary
