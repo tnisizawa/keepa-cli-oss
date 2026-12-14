@@ -6,6 +6,13 @@ keepa-cli は、Keepa API を使って Amazon 商品の価格や売れ筋ラン�
 
 ## セットアップ
 
+リポジトリを取得します。
+
+```bash
+git clone https://github.com/tnisizawa/keepa-cli-oss.git
+cd keepa-cli-oss
+```
+
 リポジトリのルートディレクトリで依存ライブラリをインストールし、設定ファイルを作成します。
 
 ```powershell
@@ -20,6 +27,24 @@ Bash では `Copy-Item .env.example .env` の代わりに `cp .env.example .env`
 ```text
 python -m keepa_cli token
 ```
+
+### パッケージとしてインストールする場合
+
+`pyproject.toml` を同梱しているので、パッケージとしてインストールすると `keepa-cli` コマンドが使えます（リポジトリのルートで実行してください）。
+
+```bash
+pip install -e .                                                # 開発用（このリポジトリをそのまま使う）
+pipx install git+https://github.com/tnisizawa/keepa-cli-oss.git # どこからでも実行したい場合
+```
+
+インストール後は、以降の例の `python -m keepa_cli` を `keepa-cli` に読み替えられます。サブコマンドとオプションは同じです。
+
+```text
+keepa-cli token
+keepa-cli get B00XXXXXXX --rating
+```
+
+`pip install -e .` を使わない場合は、これまでどおり `python -m keepa_cli ...` で実行できます（リポジトリのルートで実行）。
 
 ## コマンド一覧
 
