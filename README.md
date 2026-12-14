@@ -247,10 +247,12 @@ Keepa のエラー応答（HTTP 400 / 402 / 405 / 429 / 500 と `error` オブ�
 | `keepa_cli/client.py` | Keepa API クライアント（`fetch_products` / `fetch_product_report` / `product_finder` / `fetch_categories` / `product_search` / `category_search` / `best_sellers` / `browsing_deals` / `lightning_deals` / `seller_info` / `seller_finder` / `most_rated_sellers` / `graph_image` / `tracking_*` / `KeepaAPIError` / Keepa時間変換） |
 | `keepa_cli/cli.py` | argparse・表示整形（全14コマンド） |
 | `tests/` | ユニットテストと実 API テスト |
+| `pyproject.toml` | パッケージ定義（`keepa-cli` コマンドとバージョン） |
+| `.github/workflows/test.yml` | GitHub Actions のユニットテスト（Python 3.10 / 3.12） |
 
 ## テスト
 
-通常のテストは API キーや外部通信なしで実行できます。実 API テストは既定でスキップされます。
+通常のテストは API キーや外部通信なしで実行できます。実 API テストは既定でスキップされます。GitHub Actions でも、main への push と Pull Request ごとに同じテストを実行しています。
 
 ```text
 python -m unittest discover -s tests
@@ -265,6 +267,10 @@ Remove-Item Env:KEEPA_LIVE_TESTS
 ```
 
 Bash では `KEEPA_LIVE_TESTS=1 python -m unittest discover -s tests -p test_live_keepa.py -v` を実行します。
+
+## 開発・リリース
+
+変更の進め方とリリース手順は [CONTRIBUTING.md](CONTRIBUTING.md) にまとめています。
 
 ## ライセンス
 
